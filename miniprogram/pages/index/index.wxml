@@ -1,0 +1,124 @@
+<!--
+  MixFace 首页 - 人脸融合
+-->
+<view class="container">
+  <!-- 头部介绍 -->
+  <view class="header">
+    <view class="header-title">与明星融合</view>
+    <view class="header-subtitle">发现不一样的自己</view>
+  </view>
+
+  <!-- 剩余次数提示 -->
+  <view class="usage-tip card" wx:if="{{userInfo}}">
+    <view class="usage-info">
+      <text class="text-secondary">今日剩余</text>
+      <text class="usage-count">{{remainingUses}}</text>
+      <text class="text-secondary">次</text>
+    </view>
+    <view class="vip-btn" bindtap="goToVip" wx:if="{{!isVip}}">
+      <text>开通VIP</text>
+    </view>
+    <view class="vip-badge" wx:else>
+      <text>VIP</text>
+    </view>
+  </view>
+
+  <!-- 选择明星 -->
+  <view class="section">
+    <view class="section-header">
+      <view class="section-num">1</view>
+      <text class="section-title">选择明星模板</text>
+    </view>
+    
+    <view class="presets-loading" wx:if="{{presetsLoading}}">
+      <view class="loading-spinner"></view>
+      <text>加载中...</text>
+    </view>
+    
+    <scroll-view class="presets-scroll" scroll-x wx:else>
+      <view class="presets-list">
+        <view 
+          class="preset-item {{selectedPreset.id === item.id ? 'active' : ''}}"
+          wx:for="{{presets}}"
+          wx:key="id"
+          bindtap="selectPreset"
+          data-preset="{{item}}"
+        >
+          <image class="preset-image" src="{{apiUrl}}{{item.url}}" mode="aspectFill"></image>
+          <view class="preset-name">{{item.name}}</view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 上传照片 -->
+  <view class="section">
+    <view class="section-header">
+      <view class="section-num">2</view>
+      <text class="section-title">上传你的照片</text>
+    </view>
+
+    <view class="upload-area" bindtap="chooseImage" wx:if="{{!previewImage}}">
+      <view class="upload-icon">📷</view>
+      <view class="upload-text">点击上传正脸照片</view>
+      <view class="upload-hint">支持从相册选择或拍照</view>
+    </view>
+
+    <view class="preview-area" wx:else>
+      <image class="preview-image" src="{{previewImage}}" mode="aspectFit"></image>
+      <view class="preview-mask" bindtap="chooseImage">
+        <text>更换照片</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 高级选项 -->
+  <view class="section">
+    <view class="section-header" bindtap="toggleAdvanced">
+      <text class="section-title">高级选项</text>
+      <text class="arrow {{showAdvanced ? 'up' : ''}}">▼</text>
+    </view>
+    
+    <view class="advanced-options" wx:if="{{showAdvanced}}">
+      <view class="option-item">
+        <text class="option-label">融合程度</text>
+        <text class="option-value">{{alpha * 100}}%</text>
+      </view>
+      <slider 
+        class="option-slider"
+        min="0" max="100" step="10"
+        value="{{alpha * 100}}"
+        activeColor="#6366f1"
+        bindchange="onAlphaChange"
+      />
+      
+      <view class="option-item">
+        <text class="option-label">美颜强度</text>
+        <text class="option-value">{{beautify}}</text>
+      </view>
+      <slider 
+        class="option-slider"
+        min="0" max="20" step="1"
+        value="{{beautify * 10}}"
+        activeColor="#6366f1"
+        bindchange="onBeautifyChange"
+      />
+    </view>
+  </view>
+
+  <!-- 生成按钮 -->
+  <button 
+    class="btn btn-primary generate-btn {{!canGenerate ? 'btn-disabled' : ''}}"
+    disabled="{{!canGenerate}}"
+    bindtap="generateMix"
+  >
+    <view class="loading-spinner" wx:if="{{loading}}"></view>
+    <text wx:else>✨ 生成融合效果</text>
+  </button>
+
+  <!-- 登录提示 -->
+  <view class="login-tip card" wx:if="{{!userInfo}}">
+    <view class="login-text">登录后可保存记录、签到得积分</view>
+    <button class="btn btn-outline login-btn" bindtap="doLogin">微信一键登录</button>
+  </view>
+</view>

@@ -1,0 +1,211 @@
+/**
+ * VIP 会员页面样式
+ */
+.container {
+  padding-bottom: 180rpx;
+}
+
+/* 状态卡片 */
+.status-card {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+  background: linear-gradient(135deg, #f59e0b, #f97316);
+  color: #fff;
+  padding: 48rpx 32rpx;
+  margin: -32rpx -32rpx 32rpx;
+}
+
+.status-icon {
+  font-size: 72rpx;
+}
+
+.status-title {
+  font-size: 40rpx;
+  font-weight: 700;
+}
+
+.status-desc {
+  font-size: 26rpx;
+  opacity: 0.9;
+  margin-top: 8rpx;
+}
+
+/* 套餐选择 */
+.packages-section {
+  margin-bottom: 32rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  margin-bottom: 24rpx;
+}
+
+.packages-list {
+  display: flex;
+  gap: 20rpx;
+}
+
+.package-item {
+  flex: 1;
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 24rpx 16rpx;
+  text-align: center;
+  border: 4rpx solid transparent;
+  position: relative;
+  transition: all 0.3s;
+}
+
+.package-item.active {
+  border-color: #f59e0b;
+  background: #fffbeb;
+}
+
+.package-recommend {
+  position: absolute;
+  top: -16rpx;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #f59e0b, #f97316);
+  color: #fff;
+  font-size: 20rpx;
+  padding: 4rpx 16rpx;
+  border-radius: 16rpx;
+}
+
+.package-name {
+  font-size: 26rpx;
+  color: var(--text-secondary);
+  margin-bottom: 16rpx;
+}
+
+.package-price {
+  color: #f59e0b;
+  margin-bottom: 8rpx;
+}
+
+.price-symbol {
+  font-size: 28rpx;
+}
+
+.price-value {
+  font-size: 48rpx;
+  font-weight: 700;
+}
+
+.package-original {
+  font-size: 22rpx;
+  color: var(--text-muted);
+  text-decoration: line-through;
+}
+
+.package-daily {
+  font-size: 20rpx;
+  color: var(--text-muted);
+  margin-top: 8rpx;
+}
+
+/* 权益说明 */
+.benefits-section {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 32rpx;
+  margin-bottom: 32rpx;
+}
+
+.benefits-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.benefit-item {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  font-size: 28rpx;
+  color: var(--text-secondary);
+}
+
+.benefit-check {
+  width: 40rpx;
+  height: 40rpx;
+  background: #dcfce7;
+  color: #16a34a;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24rpx;
+}
+
+/* 积分兑换 */
+.points-section {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 32rpx;
+  margin-bottom: 32rpx;
+}
+
+.points-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12rpx;
+  font-size: 30rpx;
+  font-weight: 500;
+}
+
+.points-balance {
+  color: var(--primary-color);
+  font-size: 26rpx;
+}
+
+.points-hint {
+  font-size: 24rpx;
+  color: var(--text-muted);
+  margin-bottom: 20rpx;
+}
+
+.points-btn {
+  height: 80rpx;
+  font-size: 28rpx;
+}
+
+/* 购买栏 */
+.purchase-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff;
+  padding: 24rpx 32rpx;
+  box-shadow: 0 -4rpx 20rpx rgba(0, 0, 0, 0.08);
+}
+
+.purchase-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.purchase-label {
+  font-size: 24rpx;
+  color: var(--text-muted);
+}
+
+.purchase-price {
+  font-size: 44rpx;
+  font-weight: 700;
+  color: #f59e0b;
+}
+
+.purchase-btn {
+  width: 280rpx;
+  height: 96rpx;
+  font-size: 32rpx;
+}

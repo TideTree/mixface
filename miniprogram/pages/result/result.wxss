@@ -1,0 +1,117 @@
+/**
+ * 结果页面样式
+ */
+.result-card {
+  background: #fff;
+  border-radius: 24rpx;
+  overflow: hidden;
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.1);
+}
+
+.result-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 32rpx;
+  border-bottom: 1rpx solid var(--border-color);
+}
+
+.result-title {
+  font-size: 36rpx;
+  font-weight: 600;
+}
+
+.result-score {
+  display: flex;
+  align-items: baseline;
+  gap: 8rpx;
+  background: linear-gradient(135deg, #fef3c7, #fde68a);
+  padding: 12rpx 24rpx;
+  border-radius: 32rpx;
+}
+
+.score-icon {
+  font-size: 28rpx;
+}
+
+.score-value {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #f59e0b;
+}
+
+.score-unit {
+  font-size: 24rpx;
+  color: #f59e0b;
+}
+
+.result-image-wrap {
+  padding: 32rpx;
+  background: #f9fafb;
+}
+
+.result-image {
+  width: 100%;
+  height: 500rpx;
+  border-radius: 16rpx;
+}
+
+/* AI 评语 */
+.ai-comment {
+  display: flex;
+  gap: 16rpx;
+  padding: 24rpx 32rpx;
+  background: linear-gradient(135deg, #ede9fe, #fae8ff);
+  margin: 0 32rpx 32rpx;
+  border-radius: 16rpx;
+}
+
+.comment-icon {
+  font-size: 32rpx;
+  flex-shrink: 0;
+}
+
+.comment-text {
+  font-size: 28rpx;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* 操作按钮 */
+.actions {
+  display: flex;
+  gap: 24rpx;
+  margin: 32rpx 0;
+}
+
+.action-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  height: 96rpx;
+  font-size: 28rpx;
+}
+
+.action-icon {
+  font-size: 32rpx;
+}
+
+/* 再来一次 */
+.retry-btn {
+  height: 108rpx;
+  font-size: 32rpx;
+  margin-bottom: 32rpx;
+}
+
+/* 广告区域 */
+.ad-section {
+  text-align: center;
+  padding: 32rpx;
+}
+
+.ad-tip {
+  font-size: 24rpx;
+  color: var(--text-muted);
+}

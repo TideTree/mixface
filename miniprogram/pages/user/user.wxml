@@ -1,0 +1,117 @@
+<!--
+  用户中心页面
+-->
+<view class="container">
+  <!-- 用户信息卡片 -->
+  <view class="user-card card">
+    <view class="user-info" wx:if="{{userInfo}}">
+      <view class="avatar-wrap">
+        <image class="avatar" src="{{userInfo.avatar || '/assets/images/default-avatar.png'}}"></image>
+        <view class="vip-crown" wx:if="{{userInfo.is_vip}}">👑</view>
+      </view>
+      <view class="user-detail">
+        <view class="username">{{userInfo.username}}</view>
+        <view class="user-level" wx:if="{{userInfo.is_vip}}">
+          <text class="vip-tag">VIP会员</text>
+        </view>
+        <view class="user-level" wx:else>
+          <text class="normal-tag">普通用户</text>
+        </view>
+      </view>
+    </view>
+    
+    <view class="login-prompt" wx:else bindtap="doLogin">
+      <view class="login-avatar">👤</view>
+      <view class="login-text">点击登录</view>
+    </view>
+    
+    <!-- 积分统计 -->
+    <view class="stats-row" wx:if="{{userInfo}}">
+      <view class="stat-item">
+        <view class="stat-value">{{userInfo.points || 0}}</view>
+        <view class="stat-label">积分</view>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <view class="stat-value">{{userInfo.total_mix_count || 0}}</view>
+        <view class="stat-label">融合次数</view>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item" bindtap="goToVip">
+        <view class="stat-value text-warning">{{userInfo.is_vip ? '已开通' : '未开通'}}</view>
+        <view class="stat-label">会员</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 签到卡片 -->
+  <view class="checkin-card card" wx:if="{{userInfo}}">
+    <view class="checkin-header">
+      <view class="checkin-title">
+        <text class="checkin-icon">📅</text>
+        <text>每日签到</text>
+      </view>
+      <view class="checkin-streak">
+        <text class="streak-icon">🔥</text>
+        <text>连续 {{consecutiveDays}} 天</text>
+      </view>
+    </view>
+    
+    <view class="checkin-days">
+      <view 
+        class="day-item {{item.checked ? 'checked' : ''}} {{item.isToday ? 'today' : ''}}"
+        wx:for="{{weekDays}}"
+        wx:key="day"
+      >
+        <view class="day-icon">{{item.checked ? '✓' : item.points}}</view>
+        <view class="day-label">第{{item.day}}天</view>
+      </view>
+    </view>
+    
+    <button 
+      class="btn {{todayChecked ? 'btn-disabled' : 'btn-vip'}} checkin-btn"
+      disabled="{{todayChecked}}"
+      bindtap="doCheckin"
+    >
+      {{todayChecked ? '今日已签到' : '立即签到 +10积分'}}
+    </button>
+  </view>
+
+  <!-- 功能菜单 -->
+  <view class="menu-card card">
+    <view class="menu-item" bindtap="goToVip">
+      <view class="menu-icon">👑</view>
+      <view class="menu-text">会员中心</view>
+      <view class="menu-arrow">›</view>
+    </view>
+    
+    <view class="menu-item" bindtap="goToHistory">
+      <view class="menu-icon">📷</view>
+      <view class="menu-text">我的作品</view>
+      <view class="menu-arrow">›</view>
+    </view>
+    
+    <view class="menu-item" bindtap="shareApp">
+      <view class="menu-icon">📤</view>
+      <view class="menu-text">分享给朋友</view>
+      <view class="menu-arrow">›</view>
+    </view>
+    
+    <view class="menu-item" bindtap="contactService">
+      <view class="menu-icon">💬</view>
+      <view class="menu-text">联系客服</view>
+      <view class="menu-arrow">›</view>
+    </view>
+    
+    <view class="menu-item" bindtap="showAbout">
+      <view class="menu-icon">ℹ️</view>
+      <view class="menu-text">关于我们</view>
+      <view class="menu-arrow">›</view>
+    </view>
+  </view>
+
+  <!-- 退出登录 -->
+  <button class="btn btn-outline logout-btn" wx:if="{{userInfo}}" bindtap="doLogout">
+    退出登录
+  </button>
+</view>

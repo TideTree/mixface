@@ -1,0 +1,73 @@
+<!--
+  VIP 会员页面
+-->
+<view class="container">
+  <!-- 会员状态 -->
+  <view class="status-card">
+    <view class="status-icon">👑</view>
+    <view class="status-info">
+      <view class="status-title">{{isVip ? vipLevelName : '普通用户'}}</view>
+      <view class="status-desc" wx:if="{{isVip}}">剩余 {{daysRemaining}} 天</view>
+      <view class="status-desc" wx:else>开通会员享专属特权</view>
+    </view>
+  </view>
+
+  <!-- 套餐选择 -->
+  <view class="packages-section">
+    <view class="section-title">选择套餐</view>
+    
+    <view class="packages-list">
+      <view 
+        class="package-item {{selectedPackage.type === item.type ? 'active' : ''}}"
+        wx:for="{{packages}}"
+        wx:key="type"
+        bindtap="selectPackage"
+        data-package="{{item}}"
+      >
+        <view class="package-recommend" wx:if="{{item.type === 2}}">推荐</view>
+        <view class="package-name">{{item.name}}</view>
+        <view class="package-price">
+          <text class="price-symbol">¥</text>
+          <text class="price-value">{{item.price}}</text>
+        </view>
+        <view class="package-original">原价 ¥{{item.original_price}}</view>
+        <view class="package-daily">约 ¥{{(item.price / item.days).toFixed(2)}}/天</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 权益说明 -->
+  <view class="benefits-section">
+    <view class="section-title">会员权益</view>
+    
+    <view class="benefits-list">
+      <view class="benefit-item" wx:for="{{selectedPackage.features}}" wx:key="*this">
+        <view class="benefit-check">✓</view>
+        <text>{{item}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 积分兑换 -->
+  <view class="points-section" wx:if="{{userInfo}}">
+    <view class="points-header">
+      <text>积分兑换</text>
+      <text class="points-balance">当前 {{userInfo.points}} 积分</text>
+    </view>
+    <view class="points-hint">每 20 积分可兑换 1 天会员</view>
+    <button class="btn btn-outline points-btn" bindtap="usePointsExchange">
+      积分兑换
+    </button>
+  </view>
+
+  <!-- 购买按钮 -->
+  <view class="purchase-bar safe-bottom">
+    <view class="purchase-info">
+      <text class="purchase-label">应付金额</text>
+      <text class="purchase-price">¥{{selectedPackage.price}}</text>
+    </view>
+    <button class="btn btn-vip purchase-btn" bindtap="doPurchase">
+      立即开通
+    </button>
+  </view>
+</view>

@@ -1,0 +1,55 @@
+<!--
+  融合结果页面
+-->
+<view class="container">
+  <!-- 结果展示 -->
+  <view class="result-card">
+    <view class="result-header">
+      <text class="result-title">融合完成</text>
+      <view class="result-score" wx:if="{{aiScore}}">
+        <text class="score-icon">⭐</text>
+        <text class="score-value">{{aiScore}}</text>
+        <text class="score-unit">分</text>
+      </view>
+    </view>
+    
+    <view class="result-image-wrap">
+      <image 
+        class="result-image" 
+        src="{{fullResultUrl}}" 
+        mode="aspectFit"
+        show-menu-by-longpress
+        bindtap="previewImage"
+      ></image>
+    </view>
+    
+    <!-- AI 评语 -->
+    <view class="ai-comment" wx:if="{{aiComment}}">
+      <view class="comment-icon">✨</view>
+      <view class="comment-text">{{aiComment}}</view>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="actions">
+    <button class="btn btn-secondary action-btn" bindtap="saveImage">
+      <text class="action-icon">💾</text>
+      <text>保存到相册</text>
+    </button>
+    
+    <button class="btn btn-secondary action-btn" open-type="share">
+      <text class="action-icon">📤</text>
+      <text>分享给朋友</text>
+    </button>
+  </view>
+
+  <!-- 再来一次 -->
+  <button class="btn btn-primary retry-btn" bindtap="goBack">
+    <text>🔄 再来一次</text>
+  </button>
+
+  <!-- 广告位（可选） -->
+  <view class="ad-section">
+    <view class="ad-tip">开通 VIP 去除广告</view>
+  </view>
+</view>
